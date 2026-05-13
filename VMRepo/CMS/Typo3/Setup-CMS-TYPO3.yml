@@ -1,0 +1,16 @@
+id: CMS-TYPO3-Setup
+name: CMS-TYPO3-Setup
+description: >
+  Installs and configures TYPO3 CMS v9.5.0 on Apache2 with PHP 7.4 and MySQL, exposing CVE-2019-12748 phar stream wrapper deserialization RCE and CVE-2020-11069 same-site request forgery backend takeover surfaces on port 80.
+tactic: execution
+technique_id: T1059
+technique_name: Command and Scripting Interpreter
+sub_technique: None
+tag: red
+service_availability_id: 7a4f1e9c-2d6b-4c8a-b3f5-0e2d9a7c1b4f
+executors:
+  - name: psh
+    platform: windows
+    command: echo 'Setup Successful'
+    payloads: []
+    parsers: []

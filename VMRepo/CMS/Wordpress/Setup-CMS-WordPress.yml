@@ -1,0 +1,16 @@
+id: CMS-WordPress-Setup
+name: CMS-WordPress-Setup
+description: >
+  Installs and configures WordPress v4.7 on Apache2 with PHP 8.1 and MySQL, exposing CVE-2017-1001000 REST API content injection, CVE-2019-8942 RCE via media upload metadata, and CVE-2021-29447 XXE surfaces on port 80.
+tactic: execution
+technique_id: T1059
+technique_name: Command and Scripting Interpreter
+sub_technique: None
+tag: red
+service_availability_id: a1f3e8d2-5c9b-4e2a-b7d4-6f0c8a1e3b5d
+executors:
+  - name: psh
+    platform: windows
+    command: echo 'Setup Successful'
+    payloads: []
+    parsers: []

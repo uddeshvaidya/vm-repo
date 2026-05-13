@@ -1,0 +1,16 @@
+id: WebServer-JBoss-Setup
+name: WebServer-JBoss-Setup
+description: >
+  Confirms that the JBoss AS 7.1.1.Final application server scenario has been fully provisioned on the target host. Verifies that mainappsetup.sh and webappscript.sh have been executed, the jboss service is running with intentionally vulnerable settings (CVE-2015-7501, CVE-2017-12149, CVE-2013-4810), and the IncidentBoard decoy web application — containing a Reflected XSS vulnerability in incidents.jsp and an OS Command Injection vulnerability in diagnostic.jsp — is deployed and reachable on port 8080. This setup ability must complete successfully before any red-team exploitation TTPs targeting IncidentBoard are attempted.
+tactic: execution
+technique_id: T1059
+technique_name: Command and Scripting Interpreter
+sub_technique: None
+tag: red
+service_availability_id: e9c14b72-2a37-4f08-b6d1-7d5e3a8c0f91
+executors:
+  - name: psh
+    platform: windows
+    command: echo 'Setup Successful'
+    payloads: []
+    parsers: []

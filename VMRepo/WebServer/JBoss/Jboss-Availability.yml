@@ -1,0 +1,19 @@
+id: e9c14b72-2a37-4f08-b6d1-7d5e3a8c0f91
+name: JBoss AS Availability Check
+description: >
+  Verifies JBoss AS 7.1.1 is fully operational via three independent checks:
+  (1) TCP port 8080 is actively bound, (2) the jboss systemd unit reports Active,
+  (3) an HTTP probe to http://localhost:8080/ returns a valid response code (200, 302, or 404).
+  JBoss returns 404 at the root context when no root deployment is present but the server is live.
+  All three must pass for SERVICE_STATUS:UP; any failure exits 1.
+tactic: execution
+technique_id: T1059
+technique_name: Command and Scripting Interpreter
+sub_technique: T1059.004
+tag: service-availability
+executors:
+  - name: sh
+    platform: linux
+    command: PORT_UP=$(ss -tlnp 2>/dev/null | grep -q ':8080 ' && echo 1 || echo 0); SVC_STATE=$(systemctl is-active jboss 2>/dev/null); HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/ 2>/dev/null || echo 000); [ "$PORT_UP" = "1" ] && [ "$SVC_STATE" = "active" ] && { [ "$HTTP_CODE" = "200" ] || [ "$HTTP_CODE" = "302" ] || [ "$HTTP_CODE" = "404" ]; } && echo "SERVICE_STATUS:UP" || (echo "SERVICE_STATUS:DOWN"; exit 1)
+    payloads: []
+    parsers: []

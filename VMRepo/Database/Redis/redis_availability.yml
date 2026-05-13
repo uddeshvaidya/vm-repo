@@ -1,0 +1,21 @@
+id: 4b7e2f1a-9c3d-4a8b-b5e6-0f2d8c1a4e7b
+name: Redis Availability Check
+description: >
+  Verifies Redis v3.0.0 (no-auth, bound to 0.0.0.0) is fully operational via
+  three independent checks: (1) TCP port 6379 is actively bound, (2) the
+  redis-vuln systemd unit reports active, (3) a protocol-level PING probe
+  via redis-cli confirms the daemon is accepting commands and returns PONG.
+  All three must pass for SERVICE_STATUS:UP; any single failure exits 1
+  with a per-check breakdown.
+tactic: execution
+technique_id: T1059
+technique_name: Command and Scripting Interpreter
+sub_technique: T1059.004
+tag: service-availability
+executors:
+  - name: sh
+    platform: linux
+    command: |
+      PORT_UP=$(ss -tlnp 2>/dev/null | grep -q ':6379 ' && echo 1 || echo 0); SVC_STATE=$(systemctl is-active cache-store.service 2>/dev/null || echo "inactive"); PING_RESULT=$(/opt/redis/src/redis-cli -h 127.0.0.1 -p 6379 ping 2>/dev/null || echo "failed"); PING_RESULT=$(echo "$PING_RESULT" | tr -d '\r' | tail -n 1); if [ "$PORT_UP" -ge 1 ] && [ "$SVC_STATE" = "active" ] && [ "$PING_RESULT" = "PONG" ]; then echo "SERVICE_STATUS:UP"; else PORT_LABEL=$([ "$PORT_UP" -ge 1 ] && echo "UP" || echo "DOWN"); echo "SERVICE_STATUS:DOWN | PORT:${PORT_LABEL} | SYSTEMD:${SVC_STATE} | PING:${PING_RESULT}"; exit 1; fi
+    payloads: []
+    parsers: []

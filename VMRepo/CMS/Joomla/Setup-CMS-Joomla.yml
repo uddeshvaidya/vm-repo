@@ -1,0 +1,16 @@
+id: CMS-Joomla-Setup
+name: CMS-Joomla-Setup
+description: >
+  Installs and configures Joomla! v3.6.3 on Apache2 with PHP 7.4 and MySQL, exposing CVE-2016-8869 unauthenticated privilege escalation via user registration on port 80.
+tactic: execution
+technique_id: T1059
+technique_name: Command and Scripting Interpreter
+sub_technique: None
+tag: red
+service_availability_id: e7c2a4f1-3d8b-4e9c-b1f6-5a0d7c2e8b4f
+executors:
+  - name: psh
+    platform: windows
+    command: echo 'Setup Successful'
+    payloads: []
+    parsers: []

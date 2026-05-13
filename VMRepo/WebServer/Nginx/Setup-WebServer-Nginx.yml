@@ -1,0 +1,16 @@
+id: WebServer-Nginx-Setup
+name: WebServer-Nginx-Setup
+description: >
+  Installs and configures Nginx v1.14.0 from source with vulnerable settings exposing CVE-2017-7529 range filter integer overflow and CVE-2019-9516 HTTP/2 header flood surfaces on port 80.
+tactic: execution
+technique_id: T1059
+technique_name: Command and Scripting Interpreter
+sub_technique: None
+tag: red
+service_availability_id: b4e2f1a3-7c9d-4a8b-b5e0-3f1d9c6a2e7b
+executors:
+  - name: psh
+    platform: windows
+    command: echo 'Setup Successful'
+    payloads: []
+    parsers: []

@@ -1,0 +1,20 @@
+id: Database-Memcached-Setup
+name: Database-Memcached-Setup
+description: >
+  Installs and configures Memcached v1.6.x with UDP port 11211 exposed on all
+  interfaces, no authentication, and running as root, reproducing the
+  CVE-2018-1000115 UDP amplification/reflection attack surface and enabling
+  unauthenticated read/write of all cached data including seeded credentials,
+  session tokens, and API keys on TCP and UDP port 11211.
+tactic: execution
+technique_id: T1059
+technique_name: Command and Scripting Interpreter
+sub_technique: None
+tag: red
+service_availability_id: 3e8b1f5a-7c2d-4b9e-a6f4-1d0c8e3a5b7f
+executors:
+  - name: psh
+    platform: windows
+    command: echo 'Setup Successful'
+    payloads: []
+    parsers: []

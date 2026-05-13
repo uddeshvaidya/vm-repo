@@ -1,0 +1,16 @@
+id: CMS-Magento-Setup
+name: CMS-Magento-Setup
+description: >
+  Installs and configures Magento v1.9.3.0 on Apache2 with PHP 7.4 and MySQL, exposing CVE-2016-4010 PHP object deserialization RCE via cookie and CVE-2019-7139 SQL injection surfaces on port 80.
+tactic: execution
+technique_id: T1059
+technique_name: Command and Scripting Interpreter
+sub_technique: None
+tag: red
+service_availability_id: 3f9b2e7a-1c4d-4a8f-b6e1-8d0c5a3f2b9e
+executors:
+  - name: psh
+    platform: windows
+    command: echo 'Setup Successful'
+    payloads: []
+    parsers: []

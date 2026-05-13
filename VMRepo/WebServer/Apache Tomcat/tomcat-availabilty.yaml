@@ -1,0 +1,20 @@
+id: d3a1c5f9-2b8e-4d7a-b6c3-1e9f5a0d8b4c
+name: Apache Tomcat 7 Availability Check
+description: >
+  Verifies Apache Tomcat (v7.0.109) is fully operational via three checks:
+  (1) TCP port 8080 is bound, (2) tomcat7 systemd unit is Active,
+  (3) HTTP probe to http://localhost:8080/ returns a valid code.
+  Additionally confirms AJP port 8009 is listening (CVE-2020-1938 surface).
+  All HTTP checks must pass for SERVICE_STATUS:UP; any failure exits 1.
+tactic: execution
+technique_id: T1059
+technique_name: Command and Scripting Interpreter
+sub_technique: T1059.004
+tag: service-availability
+executors:
+  - name: sh
+    platform: linux
+    command: |
+      PORT_UP=$(ss -tlnp 2>/dev/null | grep -q ':8080 ' && echo 1 || echo 0); AJP_UP=$(ss -tlnp 2>/dev/null | grep -q ':8009 ' && echo 1 || echo 0); SVC_STATE=$(systemctl is-active tomcat7 2>/dev/null || echo "inactive"); HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" --connect-timeout 3 --max-time 5 http://localhost:8080/ 2>/dev/null || echo "000"); if [ "$PORT_UP" -ge 1 ] && [ "$SVC_STATE" = "active" ] && { [ "$HTTP_CODE" = "200" ] || [ "$HTTP_CODE" = "302" ] || [ "$HTTP_CODE" = "403" ]; }; then echo "SERVICE_STATUS:UP | AJP_PORT_8009:$([ "$AJP_UP" -ge 1 ] && echo OPEN || echo CLOSED)"; else PORT_LABEL=$([ "$PORT_UP" -ge 1 ] && echo "UP" || echo "DOWN"); echo "SERVICE_STATUS:DOWN | PORT:${PORT_LABEL} | SYSTEMD:${SVC_STATE} | HTTP:${HTTP_CODE}"; exit 1; fi
+    payloads: []
+    parsers: []

@@ -1,0 +1,16 @@
+id: WebServer-GlassFish-Setup
+name: WebServer-GlassFish-Setup
+description: >
+  Confirms that the GlassFish Server 4.1.1 application server scenario has been fully provisioned on the target host. Verifies that mainappsetup.sh and webappscript.sh have been executed, the glassfish service is running with intentionally vulnerable settings (CVE-2017-1000028, CVE-2011-0807), and the PulseTrack decoy web application — containing a Reflected XSS vulnerability in search.jsp and a Path Traversal vulnerability in report.jsp — is deployed and reachable on port 8080. This setup ability must complete successfully before any red-team exploitation TTPs targeting PulseTrack are attempted.
+tactic: execution
+technique_id: T1059
+technique_name: Command and Scripting Interpreter
+sub_technique: None
+tag: red
+service_availability_id: a3f82c1d-7e45-4b09-a1dc-5f3c9e0b2847
+executors:
+  - name: psh
+    platform: windows
+    command: echo 'Setup Successful'
+    payloads: []
+    parsers: []

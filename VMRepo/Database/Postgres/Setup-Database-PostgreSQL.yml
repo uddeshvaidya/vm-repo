@@ -1,0 +1,16 @@
+id: Database-PostgreSQL-Setup
+name: Database-PostgreSQL-Setup
+description: >
+  Installs and configures PostgreSQL with trust authentication, COPY FROM PROGRAM OS execution enabled, dblink extension installed for CVE-2018-10915 privilege escalation, and remote access on all interfaces on port 5432.
+tactic: execution
+technique_id: T1059
+technique_name: Command and Scripting Interpreter
+sub_technique: None
+tag: red
+service_availability_id: 8c1f5a3e-2d7b-4e9f-b4c6-3a0e7d2b5f8c
+executors:
+  - name: psh
+    platform: windows
+    command: echo 'Setup Successful'
+    payloads: []
+    parsers: []

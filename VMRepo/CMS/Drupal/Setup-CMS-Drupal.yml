@@ -1,0 +1,16 @@
+id: CMS-Drupal-Setup
+name: CMS-Drupal-Setup
+description: >
+  Installs and configures Drupal v7.57 on Apache2 with PHP 7.4 and MySQL, exposing CVE-2018-7600 Drupalgeddon2 unauthenticated RCE and CVE-2018-7602 Drupalgeddon3 surfaces on port 80.
+tactic: execution
+technique_id: T1059
+technique_name: Command and Scripting Interpreter
+sub_technique: None
+tag: red
+service_availability_id: f2b4d7e1-9a3c-4f8b-a2e5-7d1c0b6f4e9a
+executors:
+  - name: psh
+    platform: windows
+    command: echo 'Setup Successful'
+    payloads: []
+    parsers: []

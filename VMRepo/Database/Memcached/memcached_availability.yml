@@ -1,0 +1,21 @@
+id: 3e8b1f5a-7c2d-4b9e-a6f4-1d0c8e3a5b7f
+name: Memcached Availability Check
+description: >
+  Verifies Memcached v1.6.x (UDP exposed, no auth, 0.0.0.0) is fully operational
+  via three independent checks: (1) TCP port 11211 is actively bound, (2) the
+  memcached-vuln systemd unit reports active, (3) a protocol-level stats probe
+  via the Memcached ASCII protocol confirms the daemon accepts commands and returns
+  a valid STAT response. All three must pass for SERVICE_STATUS:UP; any single
+  failure exits 1 with a per-check breakdown.
+tactic: execution
+technique_id: T1059
+technique_name: Command and Scripting Interpreter
+sub_technique: T1059.004
+tag: service-availability
+executors:
+  - name: sh
+    platform: linux
+    command: |
+      PORT_UP=$(ss -tlnp 2>/dev/null | grep -c ':11211 ' || echo 0); SVC_STATE=$(systemctl is-active memcached-vuln 2>/dev/null || echo "inactive"); STATS_RESULT=$(printf 'stats\r\n' | nc -q1 -w3 127.0.0.1 11211 2>/dev/null | grep -c 'STAT' || echo 0); if [ "$PORT_UP" -ge "1" ] && [ "$SVC_STATE" = "active" ] && [ "$STATS_RESULT" -ge "1" ]; then echo "SERVICE_STATUS:UP"; else PORT_LABEL=$([ "$PORT_UP" -ge 1 ] && echo "UP" || echo "DOWN"); echo "SERVICE_STATUS:DOWN | PORT:${PORT_LABEL} | SYSTEMD:${SVC_STATE} | STATS_PROBE:${STATS_RESULT}"; exit 1; fi
+    payloads: []
+    parsers: []

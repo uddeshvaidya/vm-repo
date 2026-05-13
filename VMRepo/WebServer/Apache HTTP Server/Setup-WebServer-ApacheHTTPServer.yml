@@ -1,0 +1,16 @@
+id: WebServer-ApacheHTTPServer-Setup
+name: WebServer-ApacheHTTPServer-Setup
+description: >
+  Installs and configures Apache HTTP Server v2.4.49 with intentionally vulnerable settings exposing CVE-2021-41773 path traversal and CVE-2021-42013 remote code execution surfaces on port 80.
+tactic: execution
+technique_id: T1059
+technique_name: Command and Scripting Interpreter
+sub_technique: None
+tag: red
+service_availability_id: c8f2a1d4-3b7e-4f9c-a6d8-2e5b1f4c7a9d
+executors:
+  - name: psh
+    platform: windows
+    command: echo 'Setup Successful'
+    payloads: []
+    parsers: []

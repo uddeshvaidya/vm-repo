@@ -1,0 +1,21 @@
+id: 9e3b7f2a-4c1d-4a8e-b6f3-2d5c0a8e1b7f
+name: MySQL Database Server Availability Check
+description: >
+  Verifies MySQL (v8.0, vulnerable configuration) is fully operational via
+  three independent checks: (1) TCP port 3306 is actively bound, (2) the
+  mysql systemd unit reports active, (3) a protocol-level probe executes
+  "SELECT 1" via mysqladmin ping to confirm the daemon is accepting queries.
+  All three must pass for SERVICE_STATUS:UP; any single failure exits 1
+  with a per-check breakdown.
+tactic: execution
+technique_id: T1059
+technique_name: Command and Scripting Interpreter
+sub_technique: T1059.004
+tag: service-availability
+executors:
+  - name: sh
+    platform: linux
+    command: |
+      PORT_UP=$(ss -tlnp 2>/dev/null | grep -c ':3306 ' || echo 0); SVC_STATE=$(systemctl is-active mysql 2>/dev/null || echo "inactive"); PING_RESULT=$(mysqladmin -u root --connect-timeout=3 ping 2>/dev/null || echo "failed"); if [ "$PORT_UP" -ge "1" ] && [ "$SVC_STATE" = "active" ] && [ "$PING_RESULT" = "mysqld is alive" ]; then echo "SERVICE_STATUS:UP"; else PORT_LABEL=$([ "$PORT_UP" -ge 1 ] && echo "UP" || echo "DOWN"); echo "SERVICE_STATUS:DOWN | PORT:${PORT_LABEL} | SYSTEMD:${SVC_STATE} | PING:${PING_RESULT}"; exit 1; fi
+    payloads: []
+    parsers: []

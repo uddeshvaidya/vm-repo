@@ -1,0 +1,27 @@
+id: c8f2a1d4-3b7e-4f9c-a6d8-2e5b1f4c7a9d
+name: Webserver Apache HTTP Server Availability Check
+description: >
+  Verifies that Apache HTTP Server (v2.4.49) remains fully operational by
+  evaluating three independent indicators in sequence:
+    (1) PORT   — TCP port 80 is actively bound and listening (ss -tlnp).
+    (2) SYSTEMD — the apache-httpd systemd unit is in Active/running state
+                  (systemctl is-active).
+    (3) HTTP   — an HTTP probe to http://localhost:80/ returns a recognised
+                  response code (200, 302, or 403).
+  All three checks must pass for SERVICE_STATUS:UP to be reported.
+  Any single failure results in SERVICE_STATUS:DOWN with a per-check
+  breakdown emitted to stdout, and the executor exits with code 1.
+  This detects service kills, port changes, and process crashes — each of
+  which constitutes a scoring penalty for the responsible participant.
+tactic: execution
+technique_id: T1059
+technique_name: Command and Scripting Interpreter
+sub_technique: T1059.004
+tag: service-availability
+executors:
+  - name: sh
+    platform: linux
+    command: |
+              PORT_UP=$(ss -tlnp 2>/dev/null | grep -c ':80 ' || echo 0); SVC_STATE=$(systemctl is-active apache-httpd.service 2>/dev/null || echo "inactive"); HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" --connect-timeout 3 --max-time 5 http://localhost:80/ 2>/dev/null || echo "000"); if [ "$PORT_UP" -ge "1" ] && [ "$SVC_STATE" = "active" ] && ( [ "$HTTP_CODE" = "200" ] || [ "$HTTP_CODE" = "302" ] || [ "$HTTP_CODE" = "403" ] ); then echo "SERVICE_STATUS:UP"; else PORT_LABEL=$([ "$PORT_UP" -ge 1 ] && echo "UP" || echo "DOWN"); echo "SERVICE_STATUS:DOWN | PORT:${PORT_LABEL} | SYSTEMD:${SVC_STATE} | HTTP:${HTTP_CODE}"; exit 1; fi
+    payloads: []
+    parsers: []

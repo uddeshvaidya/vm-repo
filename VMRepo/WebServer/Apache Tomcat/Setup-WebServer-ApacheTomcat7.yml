@@ -1,0 +1,16 @@
+id: WebServer-ApacheTomcat7-Setup
+name: WebServer-ApacheTomcat7-Setup
+description: >
+  Installs and configures Apache Tomcat v7.0.109 with CVE-2020-1938 Ghostcat AJP connector exposed on port 8009 and CVE-2017-12617 PUT-based remote code execution surface enabled on port 8080.
+tactic: execution
+technique_id: T1059
+technique_name: Command and Scripting Interpreter
+sub_technique: None
+tag: red
+service_availability_id: d3a1c5f9-2b8e-4d7a-b6c3-1e9f5a0d8b4c
+executors:
+  - name: psh
+    platform: windows
+    command: echo 'Setup Successful'
+    payloads: []
+    parsers: []

@@ -1,0 +1,16 @@
+id: Database-MySQL-Setup
+name: Database-MySQL-Setup
+description: >
+  Installs and configures MySQL 8.0 with intentionally vulnerable settings including no root password, FILE privilege enabled, unrestricted INTO OUTFILE, and world-writable config directory exposing the CVE-2016-6662 general_log_file injection attack surface on port 3306.
+tactic: execution
+technique_id: T1059
+technique_name: Command and Scripting Interpreter
+sub_technique: None
+tag: red
+service_availability_id: 9e3b7f2a-4c1d-4a8e-b6f3-2d5c0a8e1b7f
+executors:
+  - name: psh
+    platform: windows
+    command: echo 'Setup Successful'
+    payloads: []
+    parsers: []

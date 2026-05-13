@@ -1,0 +1,20 @@
+id: e7c2a4f1-3d8b-4e9c-b1f6-5a0d7c2e8b4f
+name: Joomla CMS Availability Check
+description: >
+  Verifies Joomla! v3.4.5 (Apache2 + PHP 7.4 + MySQL) is fully operational via
+  three independent checks: (1) TCP port 80 is actively bound, (2) the joomla
+  systemd unit reports active, (3) an HTTP probe to http://localhost:80/ returns
+  a recognised response code (200 or 301 or 303). All three must pass for
+  SERVICE_STATUS:UP; any single failure exits 1 with a per-check breakdown.
+tactic: execution
+technique_id: T1059
+technique_name: Command and Scripting Interpreter
+sub_technique: T1059.004
+tag: service-availability
+executors:
+  - name: sh
+    platform: linux
+    command: |
+      PORT_UP=$(ss -tlnp 2>/dev/null | grep -c ':80 ' || echo 0); SVC_STATE=$(systemctl is-active joomla 2>/dev/null || echo "inactive"); HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" --connect-timeout 3 --max-time 5 http://localhost:80/ 2>/dev/null || echo "000"); if [ "$PORT_UP" -ge "1" ] && [ "$SVC_STATE" = "active" ] && { [ "$HTTP_CODE" = "200" ] || [ "$HTTP_CODE" = "301" ] || [ "$HTTP_CODE" = "302" ] || [ "$HTTP_CODE" = "303" ]; }; then echo "SERVICE_STATUS:UP"; else PORT_LABEL=$([ "$PORT_UP" -ge 1 ] && echo "UP" || echo "DOWN"); echo "SERVICE_STATUS:DOWN | PORT:${PORT_LABEL} | SYSTEMD:${SVC_STATE} | HTTP:${HTTP_CODE}"; exit 1; fi
+    payloads: []
+    parsers: []

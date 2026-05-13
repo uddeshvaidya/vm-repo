@@ -1,0 +1,16 @@
+id: Database-Redis-Setup
+name: Database-Redis-Setup
+description: >
+  Builds and configures Redis v3.0.0 from source with no authentication, bound to all interfaces, running as root, exposing the CONFIG SET SSH key write RCE vector and CVE-2015-8080 Lua integer overflow surface on port 6379.
+tactic: execution
+technique_id: T1059
+technique_name: Command and Scripting Interpreter
+sub_technique: None
+tag: red
+service_availability_id: 4b7e2f1a-9c3d-4a8b-b5e6-0f2d8c1a4e7b
+executors:
+  - name: psh
+    platform: windows
+    command: echo 'Setup Successful'
+    payloads: []
+    parsers: []
